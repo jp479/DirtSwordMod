@@ -14,17 +14,24 @@ import net.minecraft.util.Identifier;
 import java.util.function.Function;
 
 public class ModItems {
-    private static Item registerItem(Function<Item.Settings, Item> function) {
-        return Registry.register(Registries.ITEM, Identifier.of(DirtSwordMod.MOD_ID, "dirt_sword"),
-                function.apply(new Item.Settings().registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(DirtSwordMod.MOD_ID, "dirt_sword")))));
+    public static final Item DIRT_SWORD = register(
+            "dirt_sword",
+            Item::new,
+            new Item.Settings().sword(ToolMaterial.NETHERITE, 9994, -2.4f)
+    );
+
+    public static void initialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register((itemGroup) -> itemGroup.add(ModItems.DIRT_SWORD));
     }
 
-    public static void registerModItems() {
-        DirtSwordMod.LOGGER.info("Registering Mod Items for " + DirtSwordMod.MOD_ID);
+    public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
+        RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(DirtSwordMod.MOD_ID, name));
 
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> entries.add(DIRT_SWORD));
+        Item item = itemFactory.apply(settings.registryKey(itemKey));
+
+        Registry.register(Registries.ITEM, itemKey, item);
+
+        return item;
     }
-
-    public static final Item DIRT_SWORD = registerItem(
-            setting -> new Item(setting.sword(ToolMaterial.NETHERITE, 9994, -2.4f)));
 }
