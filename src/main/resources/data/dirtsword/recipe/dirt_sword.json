@@ -8,7 +8,7 @@
     "key": {
         "#": "minecraft:nether_star",
         "D": "minecraft:dirt",
-        "X": "minecraft:dragon_egg",
+        "X": "minecraft:coarse_dirt",
         "N": "minecraft:netherite_sword"
     },
     "result": {
