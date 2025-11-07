@@ -1,18 +1,18 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "#D#",
-    "DVD",
-    "NDN"
-  ],
-  "key": {
-    "#": "minecraft:nether_star",
-    "D": "minecraft:dirt",
-    "V": "minecraft:dragon_egg",
-    "N": "minecraft:netherite_sword"
-  },
-  "result": {
-    "count": 1,
-    "id": "dirtsword:dirt_sword"
-  }
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#D#",
+        "DXD",
+        "NDN"
+    ],
+    "key": {
+        "#": "minecraft:nether_star",
+        "D": "minecraft:dirt",
+        "X": "minecraft:dragon_egg",
+        "N": "minecraft:netherite_sword"
+    },
+    "result": {
+        "id": "dirtsword:dirt_sword",
+        "count": 1
+    }
 }
