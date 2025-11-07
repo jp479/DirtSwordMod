@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": "minecraft:nether_star",
+    "D": "minecraft:dirt",
+    "E": "minecraft:dragon_egg",
+    "S": "minecraft:netherite_sword"
+  },
+  "pattern": [
+    "NDN",
+    "DED",
+    "SDS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dirtsword:dirt_sword"
+  }
+}
